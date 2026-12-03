@@ -1,0 +1,59 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - banner [ref=f6e4]:
+      - generic [ref=f6e10]:
+        - generic [ref=f6e11]: OpenDayCare
+        - generic [ref=f6e12]: Guardería Soles
+      - button "Abrir menú" [ref=f6e13] [cursor=pointer]
+    - main [ref=f6e16]:
+      - generic [ref=f6e17]:
+        - generic [ref=f6e18]:
+          - generic [ref=f6e19]: GUARDERÍA · SALA SOLES
+          - heading "Buenas, Caro" [level=1] [ref=f6e20]
+          - paragraph [ref=f6e21]: 12 niños · martes 17 jun
+        - button "C Compartí un momento…" [ref=f6e22] [cursor=pointer]:
+          - generic [ref=f6e23]: C
+          - generic [ref=f6e24]: Compartí un momento…
+        - region "PUBLICADO HOY" [ref=f6e29]:
+          - heading "PUBLICADO HOY" [level=2] [ref=f6e31]
+          - generic [ref=f6e33]:
+            - 'article "Mateo: LOGRO" [ref=f6e34]':
+              - generic [ref=f6e35]:
+                - generic [ref=f6e36]: M
+                - generic [ref=f6e37]:
+                  - heading "Mateo" [level=2] [ref=f6e38]
+                  - generic [ref=f6e39]: 14:20 · publicado por vos
+                - generic [ref=f6e40]: LOGRO
+              - generic [ref=f6e43]: "Para: familia de Mateo"
+              - paragraph [ref=f6e44]: ¡Usó el orinal solito por primera vez! Estaba feliz de contárselo a todos. Un gran paso.
+              - generic [ref=f6e45]:
+                - generic "3 reacciones" [ref=f6e46]: "3"
+                - button "1 comentarios" [disabled] [ref=f6e49]: "1"
+                - button "Editar" [disabled] [ref=f6e52]
+            - 'article "Mateo: ACTIVIDAD" [ref=f6e53]':
+              - generic [ref=f6e54]:
+                - generic [ref=f6e55]: M
+                - generic [ref=f6e56]:
+                  - heading "Mateo" [level=2] [ref=f6e57]
+                  - generic [ref=f6e58]: 09:40 · publicado por vos
+                - generic [ref=f6e59]: ACTIVIDAD
+              - generic [ref=f6e62]: "Para: familia de Mateo"
+              - paragraph [ref=f6e63]: Pintamos con témperas esta mañana. Mateo eligió el azul para todo y se concentró un montón mezclando colores.
+              - generic [ref=f6e64]: Foto · pintando con témperas
+              - generic [ref=f6e70]:
+                - generic "5 reacciones" [ref=f6e71]: "5"
+                - button "2 comentarios" [disabled] [ref=f6e74]: "2"
+                - button "Editar" [disabled] [ref=f6e77]
+            - 'article "Anuncio general: ANUNCIO" [ref=f6e78]':
+              - generic [ref=f6e79]:
+                - generic [ref=f6e83]:
+                  - heading "Anuncio general" [level=2] [ref=f6e84]
+                  - generic [ref=f6e85]: 07:50 · publicado por vos
+                - generic [ref=f6e86]: ANUNCIO
+              - generic [ref=f6e89]: "Para: toda la sala"
+              - paragraph [ref=f6e90]: El viernes salimos al parque por la mañana. Recuerden mandar gorra y una botellita de agua.
+              - generic [ref=f6e91]:
+                - generic "8 reacciones" [ref=f6e92]: "8"
+                - button "0 comentarios" [disabled] [ref=f6e95]: "0"
+                - button "Editar" [disabled] [ref=f6e98]
+  - alert [ref=f6e99]

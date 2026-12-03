@@ -1,0 +1,26 @@
+node.exe : npm notice run open-daycare@0.1.0 lint
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Jaime\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run open-daycare@0.1.0 lint:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run eslint
+
+C:\Users\Jaime\Desktop\Cursos\OpenCode\06-open-daycare\.playwright-mcp\spec-05-verifier-functional.js
+  1:1  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+C:\Users\Jaime\Desktop\Cursos\OpenCode\06-open-daycare\references\pantallas\support.js
+   190:10  warning  React Hook React.useMemo has an unnecessary dependency: 'entry.propsMeta'. Either exclude it or remove the dependency array. Outer scope values like 'entry.propsMeta' aren't valid dependencies because mutating them doesn't re-render the component  react-hooks/exhaustive-deps
+   196:10  error    ReactDOM.render is deprecated since React 18.0.0, use createRoot instead, see https://reactjs.org/link/switch-to-createroot                                                                                                                             react/no-deprecated
+   725:7   warning  Expected an assignment or function call and instead saw an expression                                                                                                                                                                                   @typescript-eslint/no-unused-expressions
+   728:7   warning  Expected an assignment or function call and instead saw an expression                                                                                                                                                                                   @typescript-eslint/no-unused-expressions
+   732:24  warning  '_prevProps' is defined but never used                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   863:17  warning  '__name' is assigned a value but never used                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+   863:25  warning  '__hintSize' is assigned a value but never used                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   863:37  warning  '__tplId' is assigned a value but never used                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+   863:46  warning  '__hostStyle' is assigned a value but never used                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  1089:9   error    Do not assign to the variable `module`. See: https://nextjs.org/docs/messages/no-assign-module-variable                                                                                                                                                 @next/next/no-assign-module-variable
+
+Ô£û 11 problems (2 errors, 9 warnings)
+

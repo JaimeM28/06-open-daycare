@@ -1,0 +1,5 @@
+simulation: spec-07-supabase
+routing: path
+mocks:
+  - routeKey: supabase
+    path: ./spec-07-supabase-mock/config.yaml

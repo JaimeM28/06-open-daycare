@@ -1,0 +1,10 @@
+version: 1
+name: spec-07-supabase
+slug: spec-07-supabase
+protocol: http
+port: 4500
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

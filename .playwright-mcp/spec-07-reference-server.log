@@ -1,0 +1,10 @@
+python : 127.0.0.1 - - [27/Nov/2026 15:29:33] "GET /feed.dc.html HTTP/1.1" 200 -
+En línea: 1 Carácter: 1
++ python -m http.server 8107 --bind 127.0.0.1 1> 'C:\Users\Jaime\Deskto ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (127.0.0.1 - - [...HTTP/1.1" 200 -:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+127.0.0.1 - - [27/Nov/2026 15:29:33] "GET /support.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 15:29:34] code 404, message File not found
+127.0.0.1 - - [27/Nov/2026 15:29:34] "GET /favicon.ico HTTP/1.1" 404 -
