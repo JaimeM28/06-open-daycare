@@ -1,0 +1,13 @@
+node.exe : npm notice run open-daycare@0.1.0 start
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Jaime\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run open-daycare@0.1.0 start:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run next start --port 3107
+Ôû▓ Next.js 16.4.6
+- Local:         http://localhost:3107
+- Network:       http://100.107.111.11:3107
+Ô£ô Ready in 441ms
+Ô£ô Running next.config.ts took 76ms

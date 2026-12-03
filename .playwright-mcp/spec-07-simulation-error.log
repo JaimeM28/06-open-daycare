@@ -1,0 +1,7 @@
+postman : Preparing dataset support... (one-time setup, ~5s)
+En línea: 1 Carácter: 1
++ postman simulation run .playwright-mcp/spec-07-supabase.sim.yaml --po ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Preparing datas...ime setup, ~5s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

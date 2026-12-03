@@ -1,0 +1,36 @@
+{
+  "source": "Supabase MCP execute_sql; ejecución independiente 2026-11-27",
+  "projectConfirmed": true,
+  "columns": [
+    {"name":"id","type":"uuid","nullable":false,"default":"gen_random_uuid()"},
+    {"name":"name","type":"text","nullable":false,"default":null},
+    {"name":"created_at","type":"timestamp with time zone","nullable":false,"default":"now()"}
+  ],
+  "constraints": ["PRIMARY KEY (id)", "CHECK (name ~ '[^[:space:]]')"],
+  "names": ["Guardería Soles","Guardería Estrellitas","Guardería Arcoíris","Guardería Pequeños Pasos","Guardería Luna"],
+  "rowCount": 5,
+  "rls": true,
+  "clientPolicies": 0,
+  "clientGrants": 0,
+  "serviceRolePrivileges": ["SELECT"],
+  "transactionTests": {
+    "generatedUuid": true,
+    "duplicateIdRejected": true,
+    "nullNameRejected": true,
+    "nullCreatedAtRejected": true,
+    "emptyNameRejected": true,
+    "spacesNameRejected": true,
+    "tabsAndNewlineNameRejected": true,
+    "anonReadDenied": true,
+    "authenticatedReadDenied": true,
+    "rolledBack": true
+  },
+  "migrationVersion": "20261127212235",
+  "migrationName": "create_daycares",
+  "remoteStatementsMatchLocalSql": true,
+  "selectedEnvironmentIdMatches": true,
+  "temporaryRenameVisibleWithoutRebuild": true,
+  "renameRestoredInFinally": true,
+  "finalRowCount": 5,
+  "finalSelectedName": "Guardería Soles"
+}

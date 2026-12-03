@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "name": "Read selected daycare",
+      "passed": true
+    },
+    {
+      "name": "Uncached read and trimmed name",
+      "passed": true
+    },
+    {
+      "name": "Fallback: missing",
+      "passed": true
+    },
+    {
+      "name": "Fallback: invalid",
+      "passed": true
+    },
+    {
+      "name": "Fallback: blank",
+      "passed": true
+    },
+    {
+      "name": "Fallback: malformed",
+      "passed": true
+    },
+    {
+      "name": "Fallback: error",
+      "passed": true
+    },
+    {
+      "name": "Fallback: html-error",
+      "passed": true
+    },
+    {
+      "name": "Fallback: timeout",
+      "passed": true
+    },
+    {
+      "name": "Fallback: HTTP 401",
+      "passed": true
+    },
+    {
+      "name": "Fallback: unreachable",
+      "passed": true
+    },
+    {
+      "name": "Fallback: malformed URL",
+      "passed": true
+    },
+    {
+      "name": "Fallback: unsupported protocol",
+      "passed": true
+    },
+    {
+      "name": "Fallback: invalid UUID",
+      "passed": true
+    },
+    {
+      "name": "Fallback: missing SUPABASE_URL",
+      "passed": true
+    },
+    {
+      "name": "Fallback: missing SUPABASE_SECRET_KEY",
+      "passed": true
+    },
+    {
+      "name": "Fallback: missing DAYCARE_ID",
+      "passed": true
+    },
+    {
+      "name": "HTTP contract: only selected ID, name projection, one row and apikey",
+      "passed": true
+    }
+  ],
+  "requests": 10
+}

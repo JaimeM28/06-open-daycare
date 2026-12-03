@@ -1,0 +1,44 @@
+node.exe : npm notice run open-daycare@0.1.0 build
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Jaime\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run open-daycare@0.1.0 build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run next build
+Ôû▓ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+Ô£ô Running next.config.ts took 58ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  Ô£ô agentFeedback
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 1320ms
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/16) ...
+  Generating static pages using 7 workers (4/16) 
+  Generating static pages using 7 workers (8/16) 
+  Generating static pages using 7 workers (12/16) 
+Ô£ô Generating static pages using 7 workers (16/16) in 1246ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ÔùÉ /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /activar-cuenta
+Ôö£ Ôùï /login
+Ôö£   /nino/[id]
+Ôöé Ôö£ ÔùÉ /nino/[id]
+Ôöé Ôö£ ÔùÉ /nino/mateo-fernandez
+Ôöé Ôö£ ÔùÉ /nino/sofia-mendez
+Ôöé Ôöö ÔùÉ [+6 more paths]
+Ôöö ÔùÉ /ninos
+
+
+Ôùï  (Static)             prerendered as static content
+ÔùÉ  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+
