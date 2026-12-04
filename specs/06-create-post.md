@@ -1,6 +1,6 @@
 # SPEC 06 — Creación temporal de publicaciones
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Dependencias:** SPEC 01, SPEC 04
 > **Fecha:** 2026-11-26
 > **Objetivo:** Crear publicaciones en memoria mediante un modal con destinatarios y tipo seleccionables, incorporándolas al principio del feed sin backend ni carga de fotos.
