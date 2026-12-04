@@ -1,6 +1,6 @@
 # SPEC 05 — Vinculación temporal de padres
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Dependencias:** SPEC 02
 > **Fecha:** 2026-11-26
 > **Objetivo:** Vincular familiares a los ocho niños existentes mediante un modal que añade invitaciones pendientes en memoria, sin enviar correos.
