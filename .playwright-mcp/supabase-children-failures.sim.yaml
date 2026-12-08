@@ -1,0 +1,5 @@
+simulation: supabase-children-failures
+routing: path
+mocks:
+  - routeKey: supabase
+    path: ./supabase-children-mock/config.yaml
