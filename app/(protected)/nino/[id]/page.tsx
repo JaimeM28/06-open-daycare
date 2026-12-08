@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { requireAccess } from "@/app/lib/auth/access";
+import { AccessLoading } from "@/app/components/auth/access-loading";
 import { notFound } from "next/navigation";
 import { ChildProfile } from "@/app/components/children/child-profile";
 import { TemporaryChildProfile } from "@/app/components/children/temporary-child-profile";
@@ -9,7 +12,8 @@ export function generateStaticParams() {
   return children.map((child) => ({ id: child.id }));
 }
 
-export default async function ChildPage({ params }: PageProps<"/nino/[id]">) {
+async function AuthenticatedChildPage({ params }: PageProps<"/nino/[id]">) {
+  await requireAccess();
   const { id } = await params;
   const child = children.find((child) => child.id === id);
 
@@ -25,4 +29,8 @@ export default async function ChildPage({ params }: PageProps<"/nino/[id]">) {
       </main>
     </div>
   );
+}
+
+export default function ChildPage(props: PageProps<"/nino/[id]">) {
+  return <Suspense fallback={<AccessLoading />}><AuthenticatedChildPage {...props} /></Suspense>;
 }

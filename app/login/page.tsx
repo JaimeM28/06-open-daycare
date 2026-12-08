@@ -1,8 +1,21 @@
-import Link from "next/link";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { getAccess } from "@/app/lib/auth/access";
+import { getSafeDestination } from "@/app/lib/auth/redirects";
+import { AccessLoading } from "@/app/components/auth/access-loading";
+import { AccessUnavailable } from "@/app/components/auth/access-unavailable";
 import { AuthBrand } from "@/app/components/auth/auth-brand";
 import { LoginForm } from "@/app/components/auth/login-form";
 
-export default function LoginPage() {
+async function LoginScreen({ searchParams }: PageProps<"/login">) {
+  const query = await searchParams;
+  const destination = getSafeDestination(query.next);
+  const access = await getAccess();
+  if (access.status === "allowed") redirect(destination);
+  if (access.status === "unavailable") return <AccessUnavailable />;
+  const initialError = access.status === "denied" || query.error === "access-denied"
+    ? "Tu cuenta no tiene acceso a esta aplicación"
+    : query.error === "logout-unconfirmed" ? "La sesión local se cerró, pero no pudimos confirmar el cierre en el servidor." : "";
   return (
     <main className="grid min-h-screen grid-rows-[auto_1fr] bg-[#FBF4EC] md:grid-cols-[1.05fr_1fr] md:grid-rows-1">
       <section className="relative flex flex-col justify-between overflow-hidden bg-[linear-gradient(155deg,#F6A98E_0%,#F2937A_45%,#EC7E62_100%)] px-6 py-6 text-white md:px-[60px] md:py-14">
@@ -33,15 +46,16 @@ export default function LoginPage() {
           <p className="mb-7 text-[15px] text-muted">
             Ingresá para ver el día de hoy.
           </p>
-          <LoginForm />
+          <LoginForm destination={destination} initialError={initialError} />
           <p className="mt-6 text-center text-[14.5px] text-muted">
-            ¿Te invitó la guardería?{" "}
-            <Link href="/activar-cuenta" className="rounded-sm font-extrabold text-[#C5503A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Activá tu cuenta
-            </Link>
+            ¿No tenés acceso? Contactá a tu guardería.
           </p>
         </div>
       </section>
     </main>
   );
+}
+
+export default function LoginPage(props: PageProps<"/login">) {
+  return <Suspense fallback={<AccessLoading />}><LoginScreen {...props} /></Suspense>;
 }

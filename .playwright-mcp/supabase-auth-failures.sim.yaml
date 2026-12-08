@@ -1,0 +1,5 @@
+simulation: supabase-auth-failures
+routing: path
+mocks:
+  - routeKey: supabase
+    path: ./supabase-auth-mock/config.yaml

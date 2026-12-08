@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- El cargador de pruebas ejecuta módulos CommonJS en un sandbox. */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
@@ -5,23 +6,28 @@ const ts = require("typescript");
 const { NextRequest } = require("next/server");
 
 function loadModule(file, dependencies = {}, env = {}) {
-  const module = { exports: {} };
+  const loadedModule = { exports: {} };
   const code = ts.transpileModule(fs.readFileSync(file, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
 
   vm.runInNewContext(code, {
-    module,
-    exports: module.exports,
+    module: loadedModule,
+    exports: loadedModule.exports,
     require: (name) => {
       if (name === "server-only") return {};
       return dependencies[name] ?? require(name);
     },
     Headers,
+    URL,
+    URLSearchParams,
+    AbortSignal,
+    FormData,
+    fetch,
     process: { env },
   }, { filename: file });
 
-  return module.exports;
+  return loadedModule.exports;
 }
 
 async function main() {
@@ -47,6 +53,15 @@ async function main() {
   let cookieAdapter;
   const proxy = loadModule("utils/supabase/proxy.ts", {
     "./config": config,
+    "./fetch": { supabaseFetch: fetch },
+    "@/app/lib/auth/redirects": loadModule("app/lib/auth/redirects.ts"),
+    "@/app/lib/auth/access-context": {
+      readIdentity: async (client) => {
+        const result = await client.auth.getClaims();
+        return result ? { status: "verified", userId: "fictional" } : { status: "anonymous" };
+      },
+      readProfileAccess: async () => ({ status: "denied" }),
+    },
     "@supabase/ssr": {
       createServerClient(url, key, options) {
         assert.equal(key, "sb_publishable_test");
@@ -61,6 +76,7 @@ async function main() {
               options.cookies.setAll([
                 { name: "session.1", value: "second-chunk", options: { path: "/" } },
               ], {});
+              return true;
             },
           },
         };
@@ -82,13 +98,14 @@ async function main() {
 
   const guest = await proxy.updateSession(new NextRequest("http://localhost/login"));
   assert.equal(guest.cookies.getAll().length, 0);
-  assert.equal(guest.headers.get("cache-control"), null);
+  assert.equal(guest.headers.get("cache-control"), "private, no-store");
   assert.equal(guest.headers.get("location"), null);
 
   const writes = [];
   let readOnly = false;
   const server = loadModule("utils/supabase/server.ts", {
     "./config": config,
+    "./fetch": { supabaseFetch: fetch },
     "next/headers": {
       cookies: async () => ({
         getAll: () => [{ name: "existing", value: "yes" }],
@@ -112,7 +129,11 @@ async function main() {
   console.log("Supabase SSR helpers: configuration, cookie forwarding, cache headers, request isolation and server adapters passed");
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+module.exports = { loadModule };
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}

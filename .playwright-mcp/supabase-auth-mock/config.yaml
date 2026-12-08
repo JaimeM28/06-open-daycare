@@ -1,0 +1,10 @@
+version: 1
+name: Supabase auth access test subset
+slug: supabase-auth-access-test-subset
+protocol: http
+port: 4500
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
