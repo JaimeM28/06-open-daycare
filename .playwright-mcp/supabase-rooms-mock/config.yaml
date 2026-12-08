@@ -1,0 +1,10 @@
+version: 1
+name: Supabase rooms failure subset
+slug: supabase-rooms-failures
+protocol: http
+port: 4501
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

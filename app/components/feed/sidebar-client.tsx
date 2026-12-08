@@ -13,11 +13,12 @@ const navigationItems: { label: string; icon: FeedIconName }[] = [
   { label: "Mi cuenta", icon: "user" },
 ];
 
-export type SidebarSection = "feed" | "children";
+export type SidebarSection = "feed" | "children" | "rooms";
 
 const pageLinks: { label: string; icon: FeedIconName; href: string; section: SidebarSection }[] = [
   { label: "Feed", icon: "home", href: "/", section: "feed" },
   { label: "Niños", icon: "children", href: "/ninos", section: "children" },
+  { label: "Salas", icon: "sun", href: "/salas", section: "rooms" },
 ];
 
 function SidebarBrand({ daycareName, compact = false }: { daycareName: ReactNode; compact?: boolean }) {
@@ -52,7 +53,7 @@ function SidebarContent({ activeSection, daycareName, user }: { activeSection: S
       </button>
 
       <nav aria-label="Navegación principal" className="flex flex-1 flex-col gap-1">
-        {pageLinks.map(({ label, icon, href, section }) => (
+        {pageLinks.filter(({ section }) => section !== "rooms" || user.role === "admin").map(({ label, icon, href, section }) => (
           <Link
             key={section}
             href={href}
