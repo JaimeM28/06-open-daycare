@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { FeedIcon, type FeedIconName } from "./feed-icons";
 import { MobileNavigation } from "./mobile-navigation";
 import { usePosts } from "./posts-provider";
+import type { AccessUser } from "@/app/lib/auth/access-context";
+import { LogoutButton } from "@/app/components/auth/logout-button";
 
 const navigationItems: { label: string; icon: FeedIconName }[] = [
   { label: "Avisos", icon: "bell" },
@@ -34,7 +36,7 @@ function SidebarBrand({ daycareName, compact = false }: { daycareName: ReactNode
   );
 }
 
-function SidebarContent({ activeSection, daycareName }: { activeSection: SidebarSection; daycareName: ReactNode }) {
+function SidebarContent({ activeSection, daycareName, user }: { activeSection: SidebarSection; daycareName: ReactNode; user: AccessUser }) {
   const { openPostForm } = usePosts();
   return (
     <>
@@ -77,35 +79,27 @@ function SidebarContent({ activeSection, daycareName }: { activeSection: Sidebar
       <div className="mt-2.5 border-t border-border pt-[14px]">
         <div className="flex items-center gap-[11px] px-2 py-1.5">
           <div className="flex size-[38px] shrink-0 items-center justify-center rounded-full bg-[#F2937A] font-heading text-[16px] font-semibold text-white">
-            C
+            {Array.from(user.fullName.trim())[0]?.toLocaleUpperCase("es")}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-extrabold">Caro Giménez</div>
-            <div className="text-[12px] text-subtle">Maestra · Soles</div>
+            <div className="wrap-break-word text-[14px] font-extrabold">{user.fullName}</div>
+            <div className="text-[12px] text-subtle">{user.role === "admin" ? "Administrador/a" : "Personal"}</div>
           </div>
-          <button
-            type="button"
-            disabled
-            aria-label="Cerrar sesión"
-            title="Cerrar sesión"
-            className="flex size-8 shrink-0 cursor-default items-center justify-center rounded-[10px] bg-background text-muted"
-          >
-            <FeedIcon name="logout" size={16} />
-          </button>
+          <LogoutButton />
         </div>
       </div>
     </>
   );
 }
 
-export function SidebarClient({ activeSection, daycareName }: { activeSection: SidebarSection; daycareName: ReactNode }) {
+export function SidebarClient({ activeSection, daycareName, user }: { activeSection: SidebarSection; daycareName: ReactNode; user: AccessUser }) {
   return (
     <>
       <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
-        <SidebarContent activeSection={activeSection} daycareName={daycareName} />
+        <SidebarContent activeSection={activeSection} daycareName={daycareName} user={user} />
       </aside>
       <MobileNavigation brand={<SidebarBrand daycareName={daycareName} compact />}>
-        <SidebarContent activeSection={activeSection} daycareName={daycareName} />
+        <SidebarContent activeSection={activeSection} daycareName={daycareName} user={user} />
       </MobileNavigation>
     </>
   );

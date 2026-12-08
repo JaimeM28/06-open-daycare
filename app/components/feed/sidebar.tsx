@@ -1,22 +1,7 @@
-import { Suspense } from "react";
-import { connection } from "next/server";
-import { getDaycareName } from "@/app/lib/supabase/daycare";
+import { requireAccess } from "@/app/lib/auth/access";
 import { SidebarClient, type SidebarSection } from "./sidebar-client";
 
-async function DaycareName() {
-  await connection();
-  return (await getDaycareName()) ?? "Sala Soles";
-}
-
-export function Sidebar({ activeSection }: { activeSection: SidebarSection }) {
-  return (
-    <SidebarClient
-      activeSection={activeSection}
-      daycareName={
-        <Suspense fallback="Sala Soles">
-          <DaycareName />
-        </Suspense>
-      }
-    />
-  );
+export async function Sidebar({ activeSection }: { activeSection: SidebarSection }) {
+  const user = await requireAccess();
+  return <SidebarClient activeSection={activeSection} daycareName={user.daycareName} user={user} />;
 }

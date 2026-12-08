@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Supabase auth access test subset
+  version: 1.0.0
+paths:
+  /auth/v1/user:
+    get:
+      responses:
+        '200':
+          description: Verified Auth user
+          content:
+            application/json:
+              example:
+                id: 92000000-0000-4000-8000-000000000001
+                aud: authenticated
+                role: authenticated
+                app_metadata: {provider: email, providers: [email]}
+                user_metadata: {}
+                identities: []
+                created_at: '2026-12-08T00:00:00Z'
+        '503':
+          description: Auth temporarily unavailable
+  /rest/v1/users:
+    get:
+      responses:
+        '503':
+          description: Profile lookup temporarily unavailable
+          content:
+            application/json:
+              example: {code: PGRST000, message: Service unavailable, details: null, hint: null}
+  /auth/v1/logout:
+    post:
+      responses:
+        '503':
+          description: Signout temporarily unavailable
