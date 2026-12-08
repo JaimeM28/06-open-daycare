@@ -149,33 +149,35 @@ No realizar commits automáticos.
 
 ## Criterios de aceptación
 
-- [ ] Un niño guardado permanece tras recargar y volver a iniciar sesión.
-- [ ] Staff/admin solo pueden crear y leer niños de su guardería.
-- [ ] Visitantes, parent y perfiles pendientes no acceden.
-- [ ] Cambiar rol o estado invalida permisos en la siguiente operación.
-- [ ] No se puede asignar una sala ajena ni crear un niño sin sala.
-- [ ] No se puede eliminar una sala con niños activos o archivados.
-- [ ] Los clientes no pueden actualizar ni eliminar niños directamente.
-- [ ] Fechas inválidas, futuras o ingreso anterior al nacimiento se rechazan.
-- [ ] La validación de «hoy» utiliza la zona horaria acordada.
-- [ ] Alergias se almacenan en inglés y se muestran en español.
-- [ ] Los códigos de alergias ajenos al catálogo se rechazan.
-- [ ] Consentimiento desmarcado guarda `false`; marcado guarda `true`.
-- [ ] Se permiten homónimos sin fusionar registros.
-- [ ] Listado y perfiles no incorporan niños ficticios.
-- [ ] Búsqueda y agrupación utilizan los registros persistidos.
-- [ ] Sin salas, el alta permanece bloqueada con explicación.
-- [ ] Guardar correctamente cierra el modal, confirma y actualiza el listado.
-- [ ] Errores conservan valores; cancelar no escribe.
-- [ ] Se bloquean envíos repetidos mientras la petición está en curso.
-- [ ] Una escritura de resultado incierto no se reintenta automáticamente.
-- [ ] IDs inválidos, antiguos o ajenos muestran no encontrado después de verificar acceso.
-- [ ] No aparecen familiares ni publicaciones ficticias en perfiles reales.
-- [ ] La vinculación de familiares permanece deshabilitada para niños reales.
-- [ ] Cambio de cuenta no conserva información de otra guardería.
-- [ ] El feed demostrativo no enlaza sus fixtures como perfiles persistidos.
-- [ ] Interfaz utilizable a 1440 × 900 y 375 × 812.
-- [ ] Pruebas de permisos, build, tipos y lint afectado pasan.
+- [x] Un niño guardado permanece tras recargar y volver a iniciar sesión.
+- [x] Staff/admin solo pueden crear y leer niños de su guardería.
+- [x] Visitantes, parent y perfiles pendientes no acceden.
+- [x] Cambiar rol o estado invalida permisos en la siguiente operación.
+- [x] No se puede asignar una sala ajena ni crear un niño sin sala.
+- [x] No se puede eliminar una sala con niños activos o archivados.
+- [x] Los clientes no pueden actualizar ni eliminar niños directamente.
+- [x] Fechas inválidas, futuras o ingreso anterior al nacimiento se rechazan.
+- [x] La validación de «hoy» utiliza la zona horaria acordada.
+- [x] Alergias se almacenan en inglés y se muestran en español.
+- [x] Los códigos de alergias ajenos al catálogo se rechazan.
+- [x] Consentimiento desmarcado guarda `false`; marcado guarda `true`.
+- [x] Se permiten homónimos sin fusionar registros.
+- [x] Listado y perfiles no incorporan niños ficticios.
+- [x] Búsqueda y agrupación utilizan los registros persistidos.
+- [x] Sin salas, el alta permanece bloqueada con explicación.
+- [x] Guardar correctamente cierra el modal, confirma y actualiza el listado.
+- [x] Errores conservan valores; cancelar no escribe.
+- [x] Se bloquean envíos repetidos mientras la petición está en curso.
+- [x] Una escritura de resultado incierto no se reintenta automáticamente.
+- [x] IDs inválidos, antiguos o ajenos muestran no encontrado después de verificar acceso.
+- [x] No aparecen familiares ni publicaciones ficticias en perfiles reales.
+- [x] La vinculación de familiares permanece deshabilitada para niños reales.
+- [x] Cambio de cuenta no conserva información de otra guardería.
+- [x] El feed demostrativo no enlaza sus fixtures como perfiles persistidos.
+- [x] Interfaz utilizable a 1440 × 900 y 375 × 812.
+- [x] Pruebas de permisos, build, tipos y lint afectado pasan.
+
+Evidencia: [verificación de SPEC 11](../.playwright-mcp/spec-11-verification.md).
 
 ## Decisiones
 
