@@ -232,7 +232,7 @@ No enviar correos de prueba a familias reales; utilizar simulaciones y destinata
 
 ## Criterios de aceptación
 
-- [ ] Invitaciones y vínculos persisten después de recargar y volver a iniciar sesión.
+- [x] Invitaciones y vínculos persisten después de recargar y volver a iniciar sesión.
 - [x] Staff/admin activos solo gestionan invitaciones y familiares de niños de su guardería.
 - [x] Visitantes, parent y perfiles pendientes no pueden utilizar las operaciones de gestión del personal.
 - [x] Cambiar rol o estado invalida permisos en la siguiente operación.
@@ -254,16 +254,16 @@ No enviar correos de prueba a familias reales; utilizar simulaciones y destinata
 - [x] Se distingue envío aceptado por Resend de entrega efectiva al destinatario.
 - [x] Fallos de correo conservan la invitación y no anuncian resultados no confirmados.
 - [x] Recuperar un envío incierto respeta la idempotencia del proveedor y no duplica automáticamente el correo.
-- [ ] Creación, reenvío y aceptación tienen límites de frecuencia comprobables.
-- [ ] Errores conservan valores; cancelar el formulario no escribe.
+- [x] Creación, reenvío y aceptación tienen límites de frecuencia comprobables.
+- [x] Errores conservan valores; cancelar el formulario no escribe.
 - [x] No se muestran familiares ni invitaciones ficticias en perfiles reales.
 - [x] Los familiares no acceden a las rutas actuales de personal.
 - [x] No se exponen tokens, hashes, claves ni contenido privado de envío mediante consultas de cliente o logs.
 - [x] Interfaz utilizable a 1440 × 900 y 375 × 812.
-- [ ] Pruebas de permisos, concurrencia, fallos HTTP, build, tipos y lint afectado pasan.
+- [x] Pruebas de permisos, concurrencia, fallos HTTP, build, tipos y lint afectado pasan.
 - [x] Cuentas, invitaciones, vínculos y correos de prueba quedan identificados y sus datos temporales se limpian al terminar.
 
-Evidencia y comprobaciones pendientes: [verificación de SPEC 12](../.playwright-mcp/spec-12-verification.md).
+Todos los criterios verificados el 2026-12-09. Evidencia: [verificación de SPEC 12](../.playwright-mcp/spec-12-verification.md). Estado conservado para cierre humano; sin commits automáticos.
 
 ## Decisiones
 

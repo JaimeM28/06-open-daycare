@@ -174,6 +174,74 @@ end;
 $$;
 reset role;
 
+-- Los límites se prueban sobre comandos válidos, sin enviar correos y con rollback final.
+delete from private.invitation_limits where key in (
+  'actor:d2000000-0000-4000-8000-000000000001', 'token:' || repeat('a', 64)
+);
+set local role service_role;
+do $$
+declare
+  actor uuid := 'd2000000-0000-4000-8000-000000000001';
+  parent uuid := 'd2000000-0000-4000-8000-000000000003';
+  child uuid := 'd4000000-0000-4000-8000-000000000001';
+  invite uuid := 'd5000000-0000-4000-8000-000000000004';
+  payload jsonb := jsonb_build_object('requestId', gen_random_uuid(), 'name', 'SPEC12 Rate Fixture', 'email', 'spec12-rate@example.invalid', 'relationship', 'guardian', 'hash', repeat('f', 64), 'ciphertext', repeat('x', 80));
+  result jsonb;
+begin
+  for attempt in 1..60 loop
+    result := public.invitation_command('create', actor, invite, child, payload);
+    assert (result->>'ok')::boolean, 'Creation blocked before command limit';
+  end loop;
+  result := public.invitation_command('create', actor, gen_random_uuid(), child, payload || jsonb_build_object('requestId', gen_random_uuid(), 'email', 'spec12-blocked@example.invalid'));
+  assert result->>'code' = 'rate', 'Creation command 61 was not blocked';
+  for attempt in 1..60 loop
+    result := public.invitation_command('accept', parent, 'd5000000-0000-4000-8000-000000000001', null, jsonb_build_object('hash', repeat('a', 64)));
+    assert (result->>'ok')::boolean, 'Acceptance blocked before command limit';
+  end loop;
+  result := public.invitation_command('accept', parent, 'd5000000-0000-4000-8000-000000000001', null, jsonb_build_object('hash', repeat('a', 64)));
+  assert result->>'code' = 'rate', 'Acceptance command 61 was not blocked';
+end;
+$$;
+reset role;
+do $$ begin
+  assert not exists(select 1 from public.invitations where email = 'spec12-blocked@example.invalid'), 'Rate-limited creation wrote data';
+  assert (select count(*) from public.parent_children where parent_id = 'd2000000-0000-4000-8000-000000000003') = 2, 'Rate test duplicated relationships';
+end; $$;
+update private.invitation_limits set hits = 59 where key = 'actor:d2000000-0000-4000-8000-000000000001';
+update public.invitations set updated_at = now() - interval '2 minutes' where id = 'd5000000-0000-4000-8000-000000000004';
+set local role service_role;
+do $$
+declare result jsonb;
+begin
+  result := public.invitation_command('renew', 'd2000000-0000-4000-8000-000000000001', 'd5000000-0000-4000-8000-000000000004', null,
+    jsonb_build_object('requestId', gen_random_uuid(), 'hash', repeat('d', 64), 'ciphertext', repeat('x', 80)));
+  assert (result->>'ok')::boolean, 'Renewal command 60 was blocked';
+end;
+$$;
+reset role;
+update public.invitations set updated_at = now() - interval '2 minutes' where id = 'd5000000-0000-4000-8000-000000000004';
+set local role service_role;
+do $$
+declare result jsonb;
+begin
+  result := public.invitation_command('renew', 'd2000000-0000-4000-8000-000000000001', 'd5000000-0000-4000-8000-000000000004', null,
+    jsonb_build_object('requestId', gen_random_uuid(), 'hash', repeat('f', 64), 'ciphertext', repeat('x', 80)));
+  assert result->>'code' = 'rate', 'Renewal command 61 was not blocked';
+end;
+$$;
+reset role;
+do $$ begin
+  assert (select token_version = 2 and token_hash = repeat('d', 64) from public.invitations where id = 'd5000000-0000-4000-8000-000000000004'), 'Blocked renewal changed the token';
+end; $$;
+update private.invitation_limits set window_start = now() - interval '2 hours' where key = 'actor:d2000000-0000-4000-8000-000000000001';
+set local role service_role;
+do $$ declare result jsonb; begin
+  result := public.invitation_command('renew', 'd2000000-0000-4000-8000-000000000001', 'd5000000-0000-4000-8000-000000000004', null,
+    jsonb_build_object('requestId', gen_random_uuid(), 'hash', repeat('f', 64), 'ciphertext', repeat('x', 80)));
+  assert (result->>'ok')::boolean, 'Rate window did not reset';
+end; $$;
+reset role;
+
 update public.users set role = 'parent' where id = 'd2000000-0000-4000-8000-000000000002';
 set local role authenticated;
 select set_config('request.jwt.claim.sub', 'd2000000-0000-4000-8000-000000000002', true);

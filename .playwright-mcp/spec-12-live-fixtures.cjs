@@ -15,13 +15,14 @@ async function main() {
   const fixtures = await (await fetch('http://127.0.0.1:3198/status')).json();
   const actor = fixtures.find(a => a.label === 'admin');
   const parent = await (await fetch('http://127.0.0.1:3198/parent')).json();
-  for (const kind of ['new', 'existing']) {
+  for (const kind of ['new', 'existing', 'pending']) {
     const token = randomBytes(32).toString('base64url');
     const id = randomUUID();
     const { data, error } = await admin.rpc('invitation_command', {
       p_operation: 'create', p_actor: actor.id, p_id: id, p_child: 'e4000000-0000-4000-8000-000000000001',
       p_payload: { requestId: randomUUID(), name: `SPEC12 ${kind}`, email: kind === 'new' ? email : parent.email, relationship: 'guardian',
-        hash: createHash('sha256').update(token).digest('hex'), ciphertext: 'synthetic-not-an-email'.repeat(4) },
+        hash: createHash('sha256').update(token).digest('hex'), ciphertext: 'synthetic-not-an-email'.repeat(4),
+        ...(kind === 'pending' ? { email: `spec12-pending-${suffix}@example.invalid` } : {}) },
     });
     if(error || !data?.ok) throw new Error('Cannot prepare invitation fixture');
     accounts[kind] = { credential: `${id}.${token}`, email: kind === 'new' ? email : parent.email, password: kind === 'new' ? password : parent.password, id };

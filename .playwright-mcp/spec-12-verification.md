@@ -1,6 +1,6 @@
 # SPEC 12 — Verificación de invitaciones
 
-Fecha: 2026-12-08. Rama: `spec-12-parent-invitations`. Sin commits automáticos. Se mantiene `Aprobado` para revisión humana.
+Fecha inicial: 2026-12-08. Revisión final: 2026-12-09. Rama: `spec-12-parent-invitations`. Todos los criterios verificados. Sin commits automáticos. Se mantiene `Aprobado` para cierre humano.
 
 ## Implementación
 
@@ -100,7 +100,67 @@ Mock propio local, basado en el contrato documentado de Resend. No se buscó ni 
 - Tras confirmar la aceptación se limpiaron la invitación, su vínculo, envío, límites y las fixtures registradas: actor `fc61ea6c-8b16-44f4-ae15-33fa2e751b31`, sala `79162eb0-4a70-4f5c-b981-9c28aa3f0f10`, niño `27dd4184-1116-4eb4-bb56-b630bc547183`. Se conservó la cuenta parent activa del destinatario y su contraseña; no se eliminaron datos de otras cuentas.
 - Estado final confirmado tras la prueba manual: cinco cuentas Auth (las cuatro previas más el familiar nuevo), una sala, cero niños, invitaciones, vínculos y envíos privados. La cuenta nueva ya no tiene el vínculo ficticio eliminado.
 
-## Avisos y verificaciones pendientes
+## Revisión final de los cuatro criterios pendientes — 2026-12-09
+
+No se modificó código de producción ni se aplicaron migraciones. Se ampliaron las pruebas y se ejecutaron contra el proyecto ya comprobado y un build nuevo, reiniciando el servidor en puerto 3000.
+
+### Persistencia y formulario
+
+`spec-12-final-browser-check.js` pasó mediante Playwright MCP, con Auth/base reales y credenciales temporales únicamente en memoria:
+
+- Aceptación de cuenta nueva y existente; dos vínculos y una invitación pendiente preparados sin enviar correo.
+- Los dos familiares y la invitación pendiente siguen visibles tras recargar, cerrar sesión explícitamente y volver a iniciar sesión desde el formulario de login.
+- Invitación a una cuenta staff temporal: rechazo real del servidor antes de enviar correo. Nombre, email y Tutor/a se conservan; el aviso recibe el foco.
+- Cerrar el formulario descarta los valores; al reabrir, nombre/email vacíos y Mamá seleccionada.
+- Completar otro borrador y cerrarlo no produce ningún POST. Consulta posterior: exactamente tres invitaciones (dos aceptadas y una pendiente), dos vínculos y cero invitaciones de los formularios rechazado/cancelado.
+- Modal móvil sin overflow y acceso parent al portal de personal denegado.
+- Cero correos reales enviados en esta revisión. No se usó ni modificó la cuenta permanente del destinatario.
+
+La primera ejecución se detuvo por un selector de prueba que buscaba un botón «Cancelar» inexistente; se corrigió al botón real «Cerrar vinculación de padre». La ejecución completa posterior pasó. No fue un fallo de la aplicación.
+
+### Límites comprobados
+
+`supabase/tests/parent-invitations.test.sql` pasó ampliado, inicialmente con rollback:
+
+- Creación: 60 comandos válidos (incluyendo reintentos idempotentes), comando 61 rechazado con `rate` y sin insertar la invitación solicitada.
+- Aceptación: 60 repeticiones válidas, comando 61 rechazado con `rate`, sin duplicar vínculos.
+- Renovación: comando 60 permitido y 61 rechazado aunque el cooldown ya esté vencido. La renovación bloqueada no cambia hash ni versión.
+- Ventana horaria vencida: vuelve a permitir renovar. Cooldown de un minuto comprobado por el test previo del mismo archivo.
+- Solo se adelantaron tiempos/contadores de fixtures de prueba. Los límites son por comando interno: 60/hora por actor para gestión y 60/hora por hash para inspección/preparación/aceptación, no 60 correos ni 60 formularios completos.
+
+### Regresión final
+
+Todos estos comandos terminaron con código 0:
+
+```text
+npm run build
+npx next typegen
+npx tsc --noEmit
+npx eslint app utils/supabase proxy.ts .playwright-mcp/spec-12-*.cjs .playwright-mcp/spec-12-*.js .playwright-mcp/spec-12-resend/default.js .playwright-mcp/supabase-ssr-check.cjs
+node .playwright-mcp/supabase-ssr-check.cjs
+node .playwright-mcp/spec-12-email-check.cjs
+node --env-file=.env --env-file=.env.local .playwright-mcp/spec-12-actions-check.cjs
+node --env-file=.env --env-file=.env.local .playwright-mcp/spec-12-races.cjs prepare
+node --env-file=.env --env-file=.env.local .playwright-mcp/spec-12-races.cjs run
+node --env-file=.env --env-file=.env.local .playwright-mcp/spec-12-activation-failures.cjs
+```
+
+- SQL comprobó aislamiento, permisos, ciclo de vida y privacidad, además de los límites ampliados. No se afirma una auditoría nueva de rendimiento.
+- Acciones: Auth/RLS/RPC reales con creación concurrente e idempotente, cancelación y conservación ante error de correo.
+- Carreras: cuatro invitaciones, aceptación contra cancelación/renovación con clientes independientes; exactamente una operación gana.
+- Fallos parciales: pérdida de respuesta tras crear cuenta Auth y tras aceptar; recuperación con la misma contraseña.
+- Resend: simulación local Postman existente en puerto 4903, clave sintética. Se verificaron eventos HTTP POST `/emails`: éxito, 503 JSON, 500 HTML, 403, timeout y respuesta perdida; sin reintentos automáticos y recuperación manual idempotente. No equivale a reenviar un correo real; la recepción real previa sigue documentada arriba.
+- El script SQL se ejecutó después con fixtures confirmadas exclusivamente para repetir carreras y fallos parciales; esas fixtures se eliminaron al terminar.
+- Lint limitado a aplicación, helpers y pruebas afectadas; no se presenta como ejecución del lint global de referencias generadas.
+- `git diff --check` pasó; solo avisos de conversión LF/CRLF.
+
+### Limpieza final
+
+Invitaciones, vínculos, envíos privados, límites, niños/salas y cuentas temporales de esta revisión eliminados. La cuenta parent permanente se conservó sin cambios.
+
+Consulta final: cinco cuentas Auth, cinco perfiles, cinco guarderías, una sala, cero niños, invitaciones, vínculos y envíos. Mismo estado persistente que antes de revisar. Los servidores auxiliares de fixtures y simulación se detuvieron; la aplicación queda disponible en puerto 3000.
+
+## Avisos fuera del cierre del checklist
 
 - Build, tipos y lint afectado pasan; `git diff --check` correcto.
 - Advisors detectó la FK de `requested_by` sin índice; corregida mediante la segunda migración.
