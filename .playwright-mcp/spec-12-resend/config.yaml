@@ -1,0 +1,10 @@
+version: 1
+name: Resend invitation transport subset
+slug: spec12-resend
+protocol: http
+port: 4503
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

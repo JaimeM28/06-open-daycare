@@ -8,6 +8,13 @@ import { getSupabaseConfig } from "./config";
 import { supabaseFetch } from "./fetch";
 
 export async function updateSession(request: NextRequest) {
+  if (request.nextUrl.pathname === "/activar-cuenta") {
+    const response = NextResponse.next({ request });
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
   const pendingCookies = new Map<string, { value: string; options: CookieOptions }>();
   const pendingHeaders = new Headers();
   const finish = (response: NextResponse) => {
@@ -41,9 +48,6 @@ export async function updateSession(request: NextRequest) {
     if (identity.status === "unavailable") return unavailable();
     const pathname = request.nextUrl.pathname;
 
-    if (pathname === "/activar-cuenta") {
-      return finish(NextResponse.redirect(new URL("/login", request.url)));
-    }
     if (pathname === "/login") {
       if (identity.status === "verified") {
         const access = await readProfileAccess(client, identity.userId);

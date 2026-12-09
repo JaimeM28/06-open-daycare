@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { ParentActivationForm } from "@/app/components/auth/parent-activation-form";
 
 export default function ActivationPage() {
-  redirect("/login");
+  return <ParentActivationForm />;
 }

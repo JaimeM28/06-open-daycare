@@ -101,6 +101,12 @@ async function main() {
   assert.equal(guest.headers.get("cache-control"), "private, no-store");
   assert.equal(guest.headers.get("location"), null);
 
+  const activation = await proxy.updateSession(new NextRequest("http://localhost/activar-cuenta"));
+  assert.equal(activation.headers.get("location"), null);
+  assert.equal(activation.headers.get("cache-control"), "private, no-store");
+  assert.equal(activation.headers.get("referrer-policy"), "no-referrer");
+  assert.equal(activation.headers.get("x-robots-tag"), "noindex, nofollow");
+
   const writes = [];
   let readOnly = false;
   const server = loadModule("utils/supabase/server.ts", {

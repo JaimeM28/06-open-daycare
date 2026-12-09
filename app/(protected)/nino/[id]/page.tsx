@@ -19,7 +19,7 @@ async function AuthenticatedChildPage({ params }: PageProps<"/nino/[id]">) {
       <Sidebar activeSection="children" />
       <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto">
         <div className="mx-auto w-full max-w-[820px] px-4 pt-6 pb-20 md:px-10 md:pt-[34px]">
-          <ChildProfile child={profile.child} roomLabel={roomLabel} today={getBusinessToday()} />
+          <ChildProfile child={profile.child} family={profile.family} roomLabel={roomLabel} today={getBusinessToday()} />
         </div>
       </main>
     </div>
