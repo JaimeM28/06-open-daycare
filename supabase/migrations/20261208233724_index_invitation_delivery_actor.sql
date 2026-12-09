@@ -1,0 +1,1 @@
+create index invitation_deliveries_requested_by_idx on private.invitation_deliveries(requested_by);

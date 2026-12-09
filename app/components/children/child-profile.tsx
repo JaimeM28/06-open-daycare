@@ -3,6 +3,7 @@ import { allergyLabels, type ChildRecord } from "@/app/lib/children/model";
 import { calculateAge, formatCalendarDate } from "@/app/lib/children/dates";
 import { FeedIcon } from "@/app/components/feed/feed-icons";
 import { LinkedParents } from "./linked-parents";
+import type { Family } from "@/app/lib/invitations/model";
 
 function ProfileHeader({ child, roomLabel, today }: { child: ChildRecord; roomLabel: string; today: string }) {
   return (
@@ -43,7 +44,7 @@ function ChildDetails({ child, roomLabel }: { child: ChildRecord; roomLabel: str
   );
 }
 
-export function ChildProfile({ child, roomLabel, today }: { child: ChildRecord; roomLabel: string; today: string }) {
+export function ChildProfile({ child, roomLabel, today, family }: { child: ChildRecord; roomLabel: string; today: string; family: Family }) {
   const allergyLabel = child.allergy_tags.map((tag) => allergyLabels[tag]).join(", ");
   return (
     <>
@@ -75,7 +76,7 @@ export function ChildProfile({ child, roomLabel, today }: { child: ChildRecord; 
             <FeedIcon name="sun" size={18} />
             Resumen del día
           </button>
-          <LinkedParents />
+          <LinkedParents childId={child.id} childName={child.full_name} family={family} />
         </div>
       </div>
     </>

@@ -1,5 +1,4 @@
 import { Suspense, type ReactNode } from "react";
-import { ParentInvitationsProvider } from "@/app/components/children/parent-invitations-provider";
 import { PostsProvider } from "@/app/components/feed/posts-provider";
 import { AccessLoading } from "@/app/components/auth/access-loading";
 import { AccessUnavailable } from "@/app/components/auth/access-unavailable";
@@ -11,9 +10,7 @@ async function PrivateProviders({ children }: { children: ReactNode }) {
   const user = await requireAccess();
 
   return (
-    <ParentInvitationsProvider key={user.id}>
-      <PostsProvider><div data-private-session className="contents">{children}</div></PostsProvider>
-    </ParentInvitationsProvider>
+    <PostsProvider key={user.id}><div data-private-session className="contents">{children}</div></PostsProvider>
   );
 }
 

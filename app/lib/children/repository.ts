@@ -6,7 +6,7 @@ import { isRoomId } from "@/app/lib/rooms/model";
 import { getBusinessToday, parseFormDate } from "./dates";
 import type { ChildCreationResult, ChildFormValues, ChildRecord, ChildSummary } from "./model";
 
-const summaryColumns = "id,room_id,full_name,birth_date,allergy_tags,rooms!inner(daycare_id)";
+const summaryColumns = "id,room_id,full_name,birth_date,allergy_tags,parent_children(count),rooms!inner(daycare_id)";
 const profileColumns = "id,room_id,full_name,birth_date,enrolled_at,medical_notes,allergy_tags,photo_consent,status,created_at,updated_at,rooms!inner(daycare_id)";
 
 export async function readChildren(client: SupabaseClient, daycareId: string): Promise<ChildSummary[]> {

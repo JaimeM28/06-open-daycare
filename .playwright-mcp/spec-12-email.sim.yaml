@@ -1,0 +1,5 @@
+simulation: spec12-resend
+routing: path
+mocks:
+  - routeKey: resend
+    path: ./spec-12-resend/config.yaml

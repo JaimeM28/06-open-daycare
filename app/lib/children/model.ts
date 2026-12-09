@@ -30,7 +30,7 @@ export type ChildRecord = {
   updated_at: string;
 };
 
-export type ChildSummary = Pick<ChildRecord, "id" | "room_id" | "full_name" | "birth_date" | "allergy_tags">;
+export type ChildSummary = Pick<ChildRecord, "id" | "room_id" | "full_name" | "birth_date" | "allergy_tags"> & { parent_children?: { count: number }[] };
 
 export type ChildFormValues = {
   name: string;

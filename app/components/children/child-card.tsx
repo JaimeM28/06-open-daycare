@@ -4,6 +4,7 @@ import { calculateAge } from "@/app/lib/children/dates";
 import { FeedIcon } from "@/app/components/feed/feed-icons";
 
 export function ChildCard({ child, today }: { child: ChildSummary; today: string }) {
+  const parentCount = child.parent_children?.[0]?.count ?? 0;
   return (
     <Link
       href={`/nino/${child.id}`}
@@ -15,7 +16,7 @@ export function ChildCard({ child, today }: { child: ChildSummary; today: string
       <div className="min-w-0 flex-1 md:max-lg:basis-[calc(100%_-_62px)]">
         <h3 className="break-words font-heading text-[16px] font-semibold">{child.full_name}</h3>
         <p className="text-[13px] text-subtle">
-          {calculateAge(child.birth_date, today)} años · sin padres vinculados
+          {calculateAge(child.birth_date, today)} años · {parentCount === 0 ? "sin padres vinculados" : `${parentCount} ${parentCount === 1 ? "familiar vinculado" : "familiares vinculados"}`}
         </p>
       </div>
       {child.allergy_tags.length > 0 ? (
