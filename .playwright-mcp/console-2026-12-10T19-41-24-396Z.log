@@ -1,0 +1,48 @@
+[    3037ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[    3150ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[    3596ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[    3598ms] [LOG] [Fast Refresh] done in 112ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[   11342ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[   11962ms] [LOG] [Fast Refresh] done in 726ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[   27602ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3123/api/posts:1
+[  249008ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  249037ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  294270ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  294297ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  296242ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  296309ms] [LOG] [Fast Refresh] done in 176ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  298034ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  298076ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  476882ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  476908ms] [LOG] [Fast Refresh] done in 76ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  482243ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  482260ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  484712ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  484734ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  486346ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  486370ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  487582ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3123/api/posts/operations/0d56dab3-5db9-4411-b9e6-402771fd9edb:1
+[  488601ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3123/api/posts/operations/81355016-13b7-4306-9f62-6afdca703fa9:1
+[  489279ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  489300ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  489536ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3123/api/posts:1
+[  490176ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  490244ms] [LOG] [Fast Refresh] done in 173ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  592726ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  592790ms] [LOG] [Fast Refresh] done in 168ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  610705ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  610749ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  614224ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  614241ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  614759ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3123/api/posts?before=2026-12-10T19%3A51%3A36.405Z&id=d908ee25-7b46-40da-aa98-b38e28850107:1
+[  662533ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  662558ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  662776ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  662777ms] [LOG] [Fast Refresh] done in 111ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  666033ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  666050ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  666572ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3123/api/posts?before=2026-12-10T19%3A52%3A28.199Z&id=e3838ac7-92f2-43c5-b41c-a21e0b7c64b9:1
+[  667275ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  667295ms] [LOG] [HMR] connected @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  810782ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  810783ms] [LOG] [Fast Refresh] done in 114ms @ http://localhost:3123/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761

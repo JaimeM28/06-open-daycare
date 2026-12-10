@@ -8,6 +8,7 @@ import { getSupabaseConfig } from "./config";
 import { supabaseFetch } from "./fetch";
 
 export async function updateSession(request: NextRequest) {
+  const isPostApi = request.nextUrl.pathname === "/api/posts" || request.nextUrl.pathname.startsWith("/api/posts/");
   if (request.nextUrl.pathname === "/activar-cuenta") {
     const response = NextResponse.next({ request });
     response.headers.set("Cache-Control", "private, no-store");
@@ -23,7 +24,10 @@ export async function updateSession(request: NextRequest) {
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   };
-  const unavailable = () => finish(new NextResponse(
+  const unavailable = () => isPostApi ? finish(new NextResponse(
+    JSON.stringify({ error: "No pudimos verificar tu acceso. Reintentá en unos momentos.", uncertain: true }),
+    { status: 503, headers: { "Content-Type": "application/json" } },
+  )) : finish(new NextResponse(
     '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso no disponible</title><body><main><p role="alert">No pudimos verificar tu acceso. Reintentá en unos momentos.</p><button onclick="location.reload()">Reintentar</button></main></body></html>',
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
   ));
@@ -60,6 +64,8 @@ export async function updateSession(request: NextRequest) {
         return finish(NextResponse.redirect(new URL("/login?error=access-denied", request.url)));
       }
     } else if (identity.status === "anonymous") {
+      if (isPostApi) return finish(new NextResponse(JSON.stringify({ error: "Tu sesión terminó. Volvé a iniciar sesión.", uncertain: false }),
+        { status: 401, headers: { "Content-Type": "application/json" } }));
       return finish(NextResponse.redirect(new URL(getLoginDestination(`${pathname}${request.nextUrl.search}`), request.url)));
     }
 

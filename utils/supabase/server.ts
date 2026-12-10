@@ -5,12 +5,12 @@ import { cookies } from "next/headers";
 import { getSupabaseConfig } from "./config";
 import { supabaseFetch } from "./fetch";
 
-export async function createClient() {
+export async function createClient(transport: typeof fetch = supabaseFetch) {
   const cookieStore = await cookies();
   const { url, publishableKey } = getSupabaseConfig();
 
   return createServerClient(url, publishableKey, {
-    global: { fetch: supabaseFetch },
+    global: { fetch: transport },
     cookies: {
       getAll() {
         return cookieStore.getAll();

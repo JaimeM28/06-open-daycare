@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/.playwright-mcp/spec-13-sim.ndjson
+/.playwright-mcp/spec-13-sim.err
 
 # next.js
 /.next/

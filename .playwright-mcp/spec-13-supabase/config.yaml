@@ -1,0 +1,11 @@
+version: 1
+name: Supabase posts contract subset
+slug: spec13-posts
+protocol: http
+port: 4504
+# Se usa el stream HTTP nativo para conservar exactamente los bytes de las imágenes.
+interceptRequests: false
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
