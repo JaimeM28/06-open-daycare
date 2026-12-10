@@ -5,11 +5,11 @@ import { FeedContent } from "@/app/components/feed/feed-content";
 import { Sidebar } from "@/app/components/feed/sidebar";
 
 async function AuthenticatedHome() {
-  await requireAccess("/");
+  const user = await requireAccess("/");
   return (
     <div className="flex min-h-screen flex-col bg-background md:flex-row">
       <Sidebar activeSection="feed" />
-      <FeedContent />
+      <FeedContent fullName={user.fullName} daycareName={user.daycareName} />
     </div>
   );
 }

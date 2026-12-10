@@ -1,0 +1,126 @@
+async (page) => {
+  const origin = 'http://localhost:3123';
+  const mock = 'http://127.0.0.1:4904/supabase';
+  const fixture = 'C:/Users/Jaime/Desktop/Cursos/OpenCode/06-open-daycare/.playwright-mcp/spec-13-fixture.png';
+  const check = (value, message) => { if (!value) throw new Error(message); };
+  const mode = (value) => page.request.get(`${mock}/__mode/${value}`);
+  const stats = async () => (await page.request.get(`${mock}/__stats`)).json();
+  const dialog = () => page.getByRole('dialog');
+  const open = async () => {
+    await page.getByRole('button', { name: 'Compartí un momento…' }).click();
+    await dialog().getByRole('checkbox', { name: /Niño ficticio/ }).waitFor();
+  };
+  const fill = async (text) => {
+    await dialog().getByRole('checkbox', { name: /Niño ficticio/ }).check();
+    await dialog().locator('#post-text').fill(text);
+  };
+  const publish = async (text) => {
+    await dialog().getByRole('button', { name: 'Publicar', exact: true }).click();
+    await dialog().waitFor({ state: 'hidden' });
+    await page.locator('article').filter({ hasText: text }).waitFor();
+  };
+  const login = async () => {
+    await page.goto(`${origin}/login`);
+    await page.locator('#login-email:visible').fill('spec13@example.invalid');
+    await page.locator('#login-password:visible').fill('synthetic-password');
+    await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
+    await page.getByRole('heading', { name: 'Buenas, SPEC13' }).waitFor();
+  };
+
+  await page.request.get(`${mock}/__reset`);
+  await page.context().clearCookies();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await login();
+  await page.getByText('Todavía no hay publicaciones.', { exact: false }).waitFor();
+  await open();
+  check(!(await dialog().getByRole('checkbox', { name: /Niño ficticio/ }).isChecked()), 'Recipient preselected');
+  await fill('SPEC13 borrador descartado');
+  await dialog().getByLabel('Agregar imágenes', { exact: true }).setInputFiles(fixture);
+  await dialog().getByRole('button', { name: 'Cancelar', exact: true }).click();
+  check((await stats()).writes === 0 && (await stats()).uploads === 0, 'Select or cancel wrote remotely');
+  await open();
+  check(await dialog().locator('#post-text').inputValue() === '', 'Cancel retained draft');
+  check(await dialog().getByAltText(/Previsualización/).count() === 0, 'Cancel retained image');
+  await fill('SPEC13 texto persistente');
+  await dialog().getByText('Foto', { exact: true }).click();
+  await publish('SPEC13 texto persistente');
+  await page.reload();
+  await page.locator('article').filter({ hasText: 'SPEC13 texto persistente' }).waitFor();
+
+  await open();
+  await fill('SPEC13 imagen privada');
+  await dialog().getByLabel('Agregar imágenes', { exact: true }).setInputFiles(fixture);
+  await dialog().getByAltText(/Previsualización/).waitFor();
+  await dialog().getByRole('button', { name: /Quitar spec-13-fixture.png/ }).click();
+  check(await dialog().getByAltText(/Previsualización/).count() === 0, 'Remove did not clear preview');
+  await dialog().getByLabel('Agregar imágenes', { exact: true }).setInputFiles(fixture);
+  await publish('SPEC13 imagen privada');
+  const article = page.locator('article').filter({ hasText: 'SPEC13 imagen privada' });
+  const image = article.getByRole('img');
+  await image.waitFor();
+  await image.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('article img')].some((img) => img.complete && img.naturalWidth > 0));
+  const source = await image.getAttribute('src');
+  check(source.startsWith('/api/posts/photos/'), 'Direct storage URL exposed');
+  const downloaded = await page.request.get(`${origin}${source}`);
+  check(downloaded.ok(), 'Authenticated image unavailable');
+  check(downloaded.headers()['cache-control'].includes('no-store'), 'Private image cached');
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: '.playwright-mcp/spec-13-feed-desktop.png' });
+  await mode('consent');
+  check((await page.request.get(`${origin}${source}`)).status() === 404, 'Image ID bypassed revoked consent');
+  await page.reload();
+  await page.getByText('Las imágenes no están disponibles porque cambió el consentimiento de algún destinatario.', { exact: true }).waitFor();
+  await open();
+  await fill('SPEC13 sin consentimiento');
+  check(await dialog().getByLabel('Agregar imágenes', { exact: true }).isDisabled(), 'Photo upload not blocked for consent');
+  await dialog().getByRole('button', { name: 'Cancelar', exact: true }).click();
+
+  await mode('success');
+  await open();
+  await fill('SPEC13 rechazo conservado');
+  await dialog().getByLabel('Agregar imágenes', { exact: true }).setInputFiles(fixture);
+  await mode('consent');
+  await dialog().getByRole('button', { name: 'Publicar', exact: true }).click();
+  await dialog().getByRole('alert').filter({ hasText: /consentimiento/ }).waitFor();
+  check(await dialog().locator('#post-text').inputValue() === 'SPEC13 rechazo conservado', 'Rejection lost text');
+  check(await dialog().getByAltText(/Previsualización/).count() === 1, 'Rejection lost file');
+  await dialog().getByRole('button', { name: 'Cancelar', exact: true }).click();
+
+  await mode('success');
+  const before = await stats();
+  await open();
+  await fill('SPEC13 respuesta perdida');
+  await mode('lost');
+  await dialog().getByRole('button', { name: 'Publicar', exact: true }).click();
+  await dialog().getByText('El resultado no está confirmado.', { exact: false }).waitFor();
+  check(await dialog().getByRole('button', { name: 'Publicar', exact: true }).isDisabled(), 'Uncertain write can be resubmitted');
+  check((await stats()).writes === before.writes + 1, 'Uncertain publication automatically retried');
+  await mode('success');
+  const review = await (await page.request.get(`${origin}/api/posts`)).json();
+  check(review.items.filter((post) => post.text === 'SPEC13 respuesta perdida').length === 1, 'Lost response duplicated or lost post');
+  await dialog().getByRole('button', { name: 'Revisé el feed: comprobar el intento', exact: true }).click();
+  await dialog().waitFor({ state: 'hidden' });
+  await page.locator('article').filter({ hasText: 'SPEC13 respuesta perdida' }).waitFor();
+
+  await mode('html-error');
+  await page.reload();
+  await page.getByRole('alert').filter({ hasText: /cargar las publicaciones/ }).waitFor();
+  await mode('success');
+  await page.getByRole('button', { name: 'Reintentar', exact: true }).click();
+  await page.locator('article').filter({ hasText: 'SPEC13 respuesta perdida' }).waitFor();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByRole('button', { name: 'Abrir menú', exact: true }).click();
+  await dialog().getByRole('button', { name: 'Nueva publicación', exact: true }).click();
+  await dialog().getByRole('heading', { name: 'Nueva publicación', exact: true }).waitFor();
+  await dialog().getByRole('checkbox', { name: /Niño ficticio/ }).waitFor();
+  check(await page.getByRole('dialog').count() === 1, 'Mobile dialogs overlapped');
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: '.playwright-mcp/spec-13-form-mobile.png' });
+  await page.keyboard.press('Escape');
+  await dialog().waitFor({ state: 'hidden' });
+  check(await page.getByRole('button', { name: 'Abrir menú', exact: true }).evaluate((button) => button === document.activeElement), 'Mobile focus not restored');
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow');
+  await page.screenshot({ path: '.playwright-mcp/spec-13-feed-mobile.png' });
+  return { result: 'Passed: real application with HTTP stand-ins; text/photos, reload, cancel, consent, error retention, lost response, retry and mobile focus', stats: await stats() };
+}

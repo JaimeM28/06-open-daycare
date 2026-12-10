@@ -1,0 +1,5 @@
+simulation: spec13-posts
+routing: path
+mocks:
+  - routeKey: supabase
+    path: ./spec-13-supabase/config.yaml
